@@ -1,0 +1,16 @@
+{
+  "display_name": "AIHOT飞书机器人",
+  "display_name_en": "AIHOT Feishu Bot",
+  "description_zh": "每天将 AIHOT 前三条热点合并推送到飞书群。可先预览，再选择本机、私有 GitHub 仓库或自有 Docker 主机运行，并核对回执。",
+  "description_en": "Preview the top three AIHOT stories, set up a signed daily Feishu post on your own computer, private GitHub repository or Docker host, and check receipts.",
+  "examples_zh": [
+    "先给我看一个离线晨报样例，不要发送。",
+    "预览今天的 AI 热点前三条，附上详情链接。",
+    "电脑关机时也要收到飞书晨报，帮我准备私有 GitHub 部署目录。"
+  ],
+  "examples_en": [
+    "Show an offline sample without sending a message.",
+    "Preview today's top three AI stories with links.",
+    "Prepare a private GitHub deployment so the morning post can run while my computer is off."
+  ]
+}

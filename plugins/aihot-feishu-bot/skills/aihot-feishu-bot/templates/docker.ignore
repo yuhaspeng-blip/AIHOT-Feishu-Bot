@@ -1,0 +1,6 @@
+*
+!scripts
+scripts/*
+!scripts/*.py
+!scripts/report.html
+scripts/__pycache__

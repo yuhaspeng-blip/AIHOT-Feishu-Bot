@@ -1,0 +1,23 @@
+services:
+  morning:
+    build: .
+    user: "${AIHOT_UID:-1000}:${AIHOT_GID:-1000}"
+    command: ["watch", "--at", "__AT__", "--start", "${AIHOT_START:?set first date YYYY-MM-DD}", "--confirm-send"]
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    volumes:
+      - type: bind
+        source: ./state
+        target: /state
+        bind:
+          create_host_path: false
+      - type: bind
+        source: "${FEISHU_FILE:?set absolute path to private JSON file}"
+        target: /run/feishu.json
+        read_only: true
+        bind:
+          create_host_path: false
+    environment:
+      FEISHU_CONFIG_FILE: /run/feishu.json

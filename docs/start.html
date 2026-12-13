@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>AIHOT飞书机器人 · AIHOT Feishu Bot · 部署向导</title>
+<style>
+:root{--ink:#143b38;--muted:#506664;--line:#ced7cf;--accent:#125e51;--orange:#aa431c;--paper:#f6f6ef}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:1150px;margin:auto;padding:0 38px 32px}
+header,footer,.row,.brand,.badge,.copy,.fields,.lead{display:flex;gap:12px;align-items:center;justify-content:space-between}
+header{border-bottom:2px solid;padding:22px 0 18px}.brand{font-size:23px;font-weight:720;justify-content:start}.brand svg{width:42px;height:42px}.badge{font-size:14px;color:var(--muted);gap:7px}
+.lead{margin:29px 0 30px}.lead p{margin:6px 0 0;color:var(--muted)}h1,h2,h3,p{margin:0}
+h1{font-size:clamp(32px,4vw,45px);line-height:1.3;letter-spacing:-.04em}h2,legend{font-size:19px;font-weight:700}h3{font-size:16px}.hero-clock{font:500 clamp(36px,5vw,55px)/1.1 Consolas,monospace;letter-spacing:-.07em;color:var(--accent);white-space:nowrap;text-align:right}
+.clock-box small{display:block;color:var(--muted);text-align:right;white-space:nowrap;font-size:13px;margin-top:5px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.96fr);align-items:start;gap:40px}
+fieldset{min-width:0;margin:0;border:0;padding:0}legend{margin-bottom:12px;padding:0}.step{color:var(--orange);font:italic 24px Georgia;margin-right:10px}
+.choice{cursor:pointer;border:1px solid var(--line);border-radius:13px;background:#fff;display:flex;gap:13px;padding:14px 17px;margin-bottom:10px;align-items:center;transition:border-color .15s}
+.choice:has(:checked){background:#e9f2ec;box-shadow:inset 0 0 0 1px var(--accent);border-color:var(--accent)}
+.choice:hover{border-color:var(--accent)}input[type=radio]{margin:0;width:18px;height:18px;accent-color:var(--accent);flex-shrink:0}
+.choice strong{font-size:17px}.choice small{font-size:14px;color:var(--muted);display:block;margin-top:2px}.times{margin-top:15px}.fields{align-items:stretch}.fields label{color:var(--muted);font-size:14px;flex:1;min-width:0}
+input[type=time],input[type=date]{appearance:auto;display:block;min-width:0;width:100%;height:47px;padding:8px 12px;background:#fff;color:var(--ink);border:1px solid #b5c6ba;border-radius:9px;font:17px system-ui,sans-serif;margin-top:6px}
+:focus-visible{outline:3px solid #d87843;outline-offset:3px}
+.hint{font-size:14px;color:var(--muted);margin-top:11px}.warn{color:#a33813;font-weight:600}
+aside{background:var(--ink);border-radius:19px;color:#fbfcf6;overflow:hidden;padding:23px 25px 21px}
+aside .step{color:#ffb17e}aside p{color:#c9dfd6;font-size:14px;margin:7px 0 16px}
+.edition{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:10px 0 14px;font-size:14px;color:#c9dfd6}
+.edition select{max-width:100%;background:#20534c;color:#fff;border:1px solid #799f92;border-radius:7px;font:inherit;padding:5px 6px;flex:1}
+.prompt{width:100%;background:#f8faf4;border-radius:12px;padding:16px 18px;color:#143835;font-size:16px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;min-height:162px}
+.copy{width:100%;border:0;border-radius:10px;justify-content:center;margin-top:13px;padding:12px 15px;font:650 16px system-ui,sans-serif;cursor:pointer;background:#ffb372;color:#163531}
+.copy:hover{background:#ffca98}.copy:disabled{cursor:default;opacity:.5}.copy svg{width:19px;height:19px}
+aside .feedback{font-size:13px;min-height:23px;margin:7px 0 11px;color:#d6e8dd}.next{border-top:1px solid #48706a;padding-top:14px}
+.next p{margin:6px 0 0}details{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}summary{cursor:pointer;font-size:14px;font-weight:620}details p,details code{display:block;font-size:13px;margin-top:10px;color:var(--muted)}
+details code{background:#fff;padding:12px 15px;border-radius:10px;font-family:Consolas,monospace;overflow-wrap:anywhere;user-select:all}
+footer{border-top:1px solid var(--line);margin-top:29px;padding-top:15px;color:var(--muted);font-size:13px;flex-wrap:wrap}
+@media(max-width:840px){main{max-width:690px;padding:0 24px 25px}.grid{grid-template-columns:minmax(0,1fr);gap:23px}.lead{margin:26px 0 22px}.hero-clock{font-size:38px}}
+@media(max-width:560px){main{padding:0 16px 22px}.lead{display:block}.clock-box{display:none}.lead p{font-size:15px}.brand{font-size:19px;gap:8px}.brand svg{width:34px;height:34px}.badge{font-size:12px;gap:4px}.choice{padding:13px;gap:10px}.choice strong{font-size:16px}.choice small{font-size:13px}
+aside{padding:17px 16px;border-radius:15px}.prompt{font-size:15px;padding:13px}.fields{gap:9px}.fields label:first-child{flex:.76}.fields input[type=time],.fields input[type=date]{padding:6px;font-size:15px}h2,legend{font-size:18px}footer{gap:5px}}
+@media(max-width:440px){header{flex-wrap:wrap;gap:5px;padding:15px 0}.brand{white-space:nowrap}.badge{margin-left:42px;width:100%;justify-content:flex-start}}
+@media(max-width:355px){.fields{display:grid;grid-template-columns:minmax(0,1fr)}.brand{font-size:17px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand"><svg viewBox="0 0 64 64" aria-hidden="true">
+    <rect width="64" height="64" rx="14" fill="#103f3c"/>
+    <path d="M18 32a14 14 0 0 1 28 0" fill="#ff8050"/><path d="M24 32a8 8 0 0 1 16 0" fill="#ffb465"/>
+    <path d="M13 32H51M13 40H51M13 48H37" stroke="#fff9e9" stroke-width="4" stroke-linecap="round"/>
+    <path d="M32 10v4M18 16l3 3M46 16l-3 3" stroke="#ffb465" stroke-width="3" stroke-linecap="round"/><circle cx="49" cy="48" r="2" fill="#ffb465"/>
+  </svg>AIHOT飞书机器人</div>
+  <div class="badge"><svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="7" width="12" height="9" rx="2"/><path d="M5 7V5a3 3 0 0 1 6 0v2M8 10v3"/></g></svg>本地向导 · 无需密钥</div>
+</header>
+<div class="lead">
+  <div><h1>安排你的飞书晨报</h1><p>每天一条消息，按 AIHOT 原榜顺序送来前三条热点。</p></div>
+  <div class="clock-box"><div id="clock" class="hero-clock">08:07</div><small>每日 · 北京时间</small></div>
+</div>
+<div class="grid">
+  <section aria-label="选择部署参数">
+    <fieldset>
+      <legend><span class="step">01</span>晨报在哪里运行？</legend>
+      <label class="choice"><input type="radio" name="mode" value="github" checked><span><strong>GitHub 私有仓库</strong><small>电脑可以关机，无需自建服务器。任务可能排队。</small></span></label>
+      <label class="choice"><input type="radio" name="mode" value="docker"><span><strong>自己的 Linux 主机</strong><small>适合有常开主机、使用 Docker 或要求固定出口的团队。</small></span></label>
+      <label class="choice"><input type="radio" name="mode" value="local"><span><strong>这台电脑</strong><small>使用本机 Python。到点时电脑需开机，程序需在运行。</small></span></label>
+    </fieldset>
+    <fieldset class="times">
+      <legend><span class="step">02</span>什么时候开始？</legend>
+      <div class="fields">
+        <label>每天（北京时间）<input type="time" id="at" value="08:07" required></label>
+        <label>首次推送日期<input type="date" id="start" required></label>
+      </div>
+      <p id="hint" class="hint" aria-live="polite">首日默认选明天，避免与今天的旧任务重复。</p>
+    </fieldset>
+    <details><summary>已有源码，查看导出命令</summary>
+      <p>在源码根目录运行。使用 Python 3.10+，必要时将 python 换成 python3。目标目录必须尚不存在。</p>
+      <code id="command"></code>
+    </details>
+  </section>
+  <aside>
+    <h2><span class="step">03</span>交给已安装的技能</h2>
+    <label class="edition">当前版本<select id="edition"><option value="full">完整版 · Codex 本地或 WorkBuddy</option><option value="planner">Codex 公开版 · 预览与编排</option></select></label>
+    <div id="prompt" role="textbox" aria-readonly="true" aria-label="配置请求" tabindex="0" class="prompt"></div>
+    <button id="copy" class="copy" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><span>复制配置请求</span></button>
+    <p id="feedback" class="feedback" role="status">粘贴到新对话即可。复制不会启动推送。</p>
+    <div class="next"><h3>准备好文件后</h3><p id="next"></p></div>
+  </aside>
+</div>
+<footer><span>AIHOT Feishu Bot · Yuhas</span><span>仅在自己的终端或机密管理器中录入 Webhook 和签名密钥。</span></footer>
+<noscript>请在支持 JavaScript 的本地浏览器打开此向导，或按 README 手动导出。</noscript>
+</main>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const bj = () => new Date(Date.now()+8*3600000).toISOString();
+const options = {
+  github: ['独立的 GitHub 私有仓库','我会在 GitHub Actions Secrets 中录入凭据。','先在私有仓库运行 init 和 probe，检查网络与回执写入。本人配置 Secrets 后运行 check，停用旧任务，再确认首日并打开定时开关。'],
+  docker: ['自己常开的 Linux 主机上的 Docker Compose','我会在主机上准备私有机密文件。','确认挂载的机密文件和持久化状态目录。运行 check 和 preview，停用旧任务后再启动容器。'],
+  local: ['本机 Python','我会在本机窗口或终端输入凭据。','在固定目录运行 configure 或使用机密管理器注入。先用 check 检查配置，再停用旧任务并启动常驻进程。']
+};
+el('start').min=bj().slice(0,10);
+el('start').value=new Date(Date.now()+32*3600000).toISOString().slice(0,10);
+function update(){
+  const key=document.querySelector('input[name=mode]:checked').value;
+  const [method,secret,next]=options[key], start=el('start').value, at=el('at').value, current=bj();
+  const valid=/^\d{4}-\d\d-\d\d$/.test(start) && /^\d\d:\d\d$/.test(at) && start>=current.slice(0,10) &&
+    el('start').validity.valid && el('at').validity.valid;
+  el('clock').textContent=at || '—';
+  el('copy').disabled=!valid;
+  el('feedback').textContent='粘贴到新对话即可。复制不会启动推送。';
+  el('hint').classList.toggle('warn',!valid || start===current.slice(0,10));
+  el('hint').textContent=!valid?'请选择今天或之后的有效首日和推送时间。':
+    start===current.slice(0,10)?(at<=current.slice(11,16)?'今天的目标时间已到。若已经发过，请选明天或之后。':'首日是今天，请先确认原群今天没有收到过晨报。'):
+    '同一群只保留一套运行中的任务，切换前先确认旧计划已停。';
+  el('prompt').textContent=valid?'请用AIHOT飞书机器人（aihot-feishu-bot）为我准备'+method+'的部署文件。从 '+start+' 起，每天北京时间 '+at+' 将 AIHOT 热点前三合并成一条飞书富文本。先给我离线预览和交接清单，提醒我核对原群和旧计划。'+secret+'先不要上线、启用定时或向群发送消息。':'选好有效日期和时间后，这里会生成请求。';
+  const planner=el('edition').value==='planner';
+  if(valid && planner){
+    el('prompt').textContent='请用AIHOT飞书机器人 · 预览与编排（aihot-feishu-bot-planner）生成离线示例和本地交接清单。运行端选'+method+'，首日为 '+start+'，每天北京时间 '+at+'。请列出切换时间、旧任务去重和回执核对步骤。我将在独立运行端完成配置，不要部署或发送。';
+  }
+  el('next').textContent=(planner?'此版只生成计划与草稿。请在独立运行包中继续。':'')+next;
+  el('command').textContent=valid?'python -B -X utf8 plugins/aihot-feishu-bot/skills/aihot-feishu-bot/scripts/morning.py export '+key+' ../my-aihot-'+key+' --at '+at+' --start '+start:'请先填写有效日期与时间。';
+}
+document.querySelectorAll('input,select').forEach(item=>item.addEventListener('input',update));
+el('copy').addEventListener('click',async()=>{
+  update();
+  if(el('copy').disabled)return;
+  try{
+    await navigator.clipboard.writeText(el('prompt').textContent);
+    el('feedback').textContent='已复制。现在可粘贴到 Codex 或 WorkBuddy。';
+  }catch{
+    const r=document.createRange(), s=window.getSelection();
+    r.selectNodeContents(el('prompt')); s.removeAllRanges(); s.addRange(r);
+    el('feedback').textContent='已选中请求，请使用系统的复制快捷键。';
+  }
+});
+update();
+</script>
+</body></html>

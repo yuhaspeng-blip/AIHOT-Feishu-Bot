@@ -1,0 +1,25 @@
+{
+  "name": "aihot-feishu-bot-planner",
+  "description": "AIHOT Feishu Bot — Create a local three-story AI briefing, an unsigned Feishu rich-text draft, and a handoff plan for a user-managed scheduler.",
+  "skills": "./skills/",
+  "requires_local_executor": true,
+  "interface": {
+    "displayName": "AIHOT飞书机器人",
+    "shortDescription": "整理热点前三，生成飞书草稿与定时交接清单",
+    "longDescription": "为个人和内部团队按原始排名整理 AIHOT 热点前三名，保留信源数、进展时间和详情链接，生成本地 HTML 与未签名的飞书富文本草稿。按北京时间规划首日、运行方式和重复投递防护步骤。需要本地 Python 3.10 或更高版本。只读取公开榜单并写入本地文件，不管理认证信息，不连接飞书，不执行部署或发送。",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "把今天的热点前三整理成一份带详情链接的晨报。",
+      "为前三条 AI 新闻生成本地飞书富文本草稿，不要发送。",
+      "帮我准备一份每天 08:07 的晨报交接清单，明天开始。"
+    ],
+    "brandColor": "#10544C",
+    "brandColorDark": "#92D4BE",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  }
+}

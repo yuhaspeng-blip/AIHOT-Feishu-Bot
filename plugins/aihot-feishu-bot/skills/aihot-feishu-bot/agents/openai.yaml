@@ -1,0 +1,4 @@
+interface:
+  display_name: "AIHOT飞书机器人"
+  short_description: "预览 AIHOT 热点前三，配置飞书签名推送，核对每日回执"
+  default_prompt: "请用 $aihot-feishu-bot 预览今天的热点前三，并说明如何让电脑关机后也能收到飞书晨报。"
